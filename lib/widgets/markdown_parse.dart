@@ -1,5 +1,5 @@
 import 'package:flutter/material.dart';
-import 'package:flutter_markdown/flutter_markdown.dart';
+import 'package:flutter_markdown_plus/flutter_markdown_plus.dart';
 import 'package:font_awesome_flutter/font_awesome_flutter.dart';
 import 'package:markdown/markdown.dart' as md;
 
@@ -116,7 +116,7 @@ class MarkdownParse extends StatelessWidget {
       shrinkWrap: shrinkWrap,
       syntaxHighlighter: syntaxHighlighter,
       bulletBuilder: bulletBuilder ??
-          (index, style) {
+          (parameters) {
             double? fontSize = Theme.of(context).textTheme.bodyMedium?.fontSize;
             return Text(
               "◉",
@@ -132,8 +132,8 @@ class MarkdownParse extends StatelessWidget {
         md.ExtensionSet.gitHubFlavored.blockSyntaxes,
         [md.EmojiSyntax(), md.AutolinkExtensionSyntax(), ...md.ExtensionSet.gitHubFlavored.inlineSyntaxes],
       ),
-      blockSyntaxes: [const md.FencedCodeBlockSyntax(), if (blockSyntaxes != null) ...blockSyntaxes!],
-      inlineSyntaxes: [ColoredHastagSyntax(), ColoredMentionSyntax(), if (inlineSyntaxes != null) ...inlineSyntaxes!],
+      blockSyntaxes: [const md.FencedCodeBlockSyntax(), ...?blockSyntaxes],
+      inlineSyntaxes: [ColoredHastagSyntax(), ColoredMentionSyntax(), ...?inlineSyntaxes],
       builders: {
         "hastag": ColoredHastagElementBuilder(onTapHastag),
         "mention": ColoredMentionElementBuilder(onTapMention),

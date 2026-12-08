@@ -67,7 +67,7 @@ class _HomeScreenState extends State<HomeScreen> {
                         value: _focused,
                         inactiveTrackColor: Colors.blue,
                         activeTrackColor: Colors.green,
-                        activeColor: Colors.white,
+                        activeThumbColor: Colors.white,
                         trackOutlineColor: WidgetStateProperty.all(
                             _focused ? Colors.green : Colors.blue),
                         trackOutlineWidth: WidgetStateProperty.all(10),

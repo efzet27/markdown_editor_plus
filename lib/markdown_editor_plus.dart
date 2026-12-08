@@ -1,4 +1,4 @@
-library markdown_editor_plus;
+library;
 
 export 'widgets/markdown_auto_preview.dart';
 export 'widgets/markdown_field.dart';
